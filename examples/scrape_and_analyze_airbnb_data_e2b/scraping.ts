@@ -1,5 +1,5 @@
-//@ts-ignore
-import * as fs from 'fs'
+//@ts-expect-error
+import * as fs from 'node:fs'
 import FirecrawlApp from '@mendable/firecrawl-js'
 import 'dotenv/config'
 import { config } from 'dotenv'
@@ -38,9 +38,9 @@ export async function scrapeAirbnb() {
 
     // Start crawling to get pagination links
     const linksData = await app.scrapeUrl(listingsUrl, params2)
-    console.log(linksData.data['llm_extraction'])
+    console.log(linksData.data.llm_extraction)
 
-    let paginationLinks = linksData.data['llm_extraction'].page_links.map(
+    let paginationLinks = linksData.data.llm_extraction.page_links.map(
       (link) => baseUrl + link.link
     )
 
@@ -74,7 +74,7 @@ export async function scrapeAirbnb() {
     // Function to scrape a single URL
     const scrapeListings = async (url) => {
       const result = await app.scrapeUrl(url, params)
-      return result.data['llm_extraction'].listings
+      return result.data.llm_extraction.listings
     }
 
     // Scrape all pagination links in parallel

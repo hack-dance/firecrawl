@@ -1,4 +1,4 @@
-import { Tool } from '@anthropic-ai/sdk/src/resources/beta/tools'
+import type { Tool } from '@anthropic-ai/sdk/src/resources/beta/tools'
 
 export const MODEL_NAME = 'claude-3-opus-20240229'
 
